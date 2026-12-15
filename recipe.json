@@ -1,0 +1,56 @@
+{
+  "id": "apick-employee-size-report",
+  "bin": "employee-size-report",
+  "title": "거래처 직원 규모 리포트",
+  "description": "사업자번호별 직원수와 설립일을 모아 거래처 규모를 비교합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "bizno10"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/biz_detail",
+      "params": {
+        "biz_no": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "상호",
+      "path": [
+        "회사명"
+      ]
+    },
+    {
+      "name": "직원수",
+      "path": [
+        "직원수"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "설립일",
+      "path": [
+        "설립일"
+      ],
+      "fmt": "date"
+    }
+  ],
+  "summary": [
+    {
+      "type": "sum",
+      "col": "직원수",
+      "title": "직원수 합계"
+    },
+    {
+      "type": "avg",
+      "col": "직원수",
+      "title": "평균 직원수"
+    }
+  ],
+  "defaultFormat": "html"
+}
